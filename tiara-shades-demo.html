@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiara Shades — Hair & Beauty Salon by Nesrin | New Islington, Manchester</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a17;
+    --cream:#faf6ef;
+    --paper:#fffdf9;
+    --gold:#b8902e;
+    --gold-soft:#cbab5f;
+    --gold-pale:#f0e6cf;
+    --line:rgba(184,144,46,.28);
+    --display:'Cormorant Garamond', Georgia, serif;
+    --body:'Jost', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08}
+  .gold{color:var(--gold)}
+  .script{font-style:italic;font-weight:400}
+
+  /* decorative gold rule */
+  .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto}
+  .rule span{height:1px;width:54px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .rule span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+  .rule svg{width:16px;height:16px;fill:var(--gold)}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;transition:.4s ease;
+    background:transparent;
+  }
+  nav.scrolled{background:rgba(255,253,249,.92);backdrop-filter:blur(12px);padding:12px 40px;box-shadow:0 1px 0 var(--line)}
+  nav .brand{font-family:var(--display);font-size:1.45rem;letter-spacing:.18em;color:var(--ink);font-weight:500}
+  nav .brand small{display:block;font-family:var(--body);font-size:.52rem;letter-spacing:.42em;color:var(--gold);font-weight:400;margin-top:2px}
+  nav ul{display:flex;gap:34px;list-style:none}
+  nav a{color:var(--ink);text-decoration:none;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;transition:.3s;opacity:.8}
+  nav a:hover{color:var(--gold);opacity:1}
+  .nav-cta{border:1px solid var(--gold);padding:9px 20px;border-radius:2px;color:var(--gold)!important;opacity:1!important}
+  .nav-cta:hover{background:var(--gold);color:#fff!important}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:26px;height:1.5px;background:var(--ink)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(203,171,95,.10), transparent 55%),
+      linear-gradient(160deg,var(--cream),var(--paper));
+    overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Ccircle cx='30' cy='30' r='.5' fill='%23b8902e' opacity='.25'/%3E%3C/svg%3E");
+    opacity:.5}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;width:100%}
+  .hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+  .hero-eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:.01em}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
+  .hero p.tag{font-family:var(--display);font-style:italic;font-size:1.5rem;color:#6b6354;margin:24px 0 12px;line-height:1.4}
+  .hero p.sub{max-width:430px;color:#7a7263;font-size:.96rem;margin-bottom:38px}
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:2px;
+    font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:.35s;cursor:pointer;border:none}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:var(--ink);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* hero crown card */
+  .crown-card{position:relative;aspect-ratio:3/4;border:1px solid var(--line);
+    background:linear-gradient(160deg,#fff,var(--cream));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:40px;box-shadow:0 40px 80px -40px rgba(184,144,46,.35)}
+  .crown-card::after{content:"";position:absolute;inset:14px;border:1px solid var(--line)}
+  .crown-card svg{width:130px;height:auto;position:relative;z-index:2}
+  .crown-card .cc-name{font-family:var(--display);font-size:2rem;letter-spacing:.16em;margin-top:18px;color:var(--ink);position:relative;z-index:2}
+  .crown-card .cc-sub{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-top:6px;position:relative;z-index:2}
+  .crown-card .cc-by{font-family:var(--display);font-style:italic;font-size:1.1rem;color:#8a8273;margin-top:14px;position:relative;z-index:2}
+  .float-badge{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:14px 26px;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+  .float-badge b{color:var(--gold-soft);font-weight:400}
+
+  /* SECTION HEAD */
+  section{padding:110px 0}
+  .sec-head{text-align:center;margin-bottom:62px}
+  .sec-head .ey{font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .sec-head h2{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+  .sec-head p{max-width:540px;margin:18px auto 0;color:#857c6c;font-size:.98rem}
+
+  /* SERVICES */
+  .services{background:linear-gradient(180deg,var(--paper),var(--cream))}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .svc{background:var(--paper);padding:44px 34px;transition:.4s;position:relative}
+  .svc:hover{background:#fff;transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(184,144,46,.4);z-index:2}
+  .svc .num{font-family:var(--display);font-style:italic;color:var(--gold-soft);font-size:1rem}
+  .svc h3{font-size:1.5rem;margin:10px 0 12px}
+  .svc p{font-size:.86rem;color:#857c6c}
+  .svc .ico{width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:1.2;margin-bottom:20px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .about-visual{position:relative;aspect-ratio:4/5;
+    background:linear-gradient(160deg,var(--gold-pale),var(--cream));
+    display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+  .about-visual::before{content:"";position:absolute;inset:-16px;border:1px solid var(--line);z-index:-1}
+  .about-visual svg{width:160px;fill:var(--gold);opacity:.85}
+  .about-text .ey{font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .about-text h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:24px}
+  .about-text p{color:#7a7263;margin-bottom:18px;font-size:.98rem}
+  .about-text .quote{font-family:var(--display);font-style:italic;font-size:1.55rem;color:var(--ink);
+    border-left:2px solid var(--gold);padding-left:22px;margin:30px 0;line-height:1.4}
+  .stats{display:flex;gap:44px;margin-top:34px}
+  .stat .n{font-family:var(--display);font-size:2.6rem;color:var(--gold);line-height:1}
+  .stat .l{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#857c6c;margin-top:6px}
+
+  /* GALLERY */
+  .gallery{background:var(--ink);color:var(--cream)}
+  .gallery .sec-head h2{color:var(--cream)}
+  .gallery .sec-head p{color:#b3ab9b}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gal{position:relative;overflow:hidden;border:1px solid rgba(203,171,95,.25);
+    background:linear-gradient(160deg,#2a2722,#211e1a);display:flex;align-items:center;justify-content:center;transition:.45s}
+  .gal:hover{border-color:var(--gold)}
+  .gal span{font-family:var(--display);font-style:italic;color:rgba(203,171,95,.55);font-size:1.1rem;transition:.4s}
+  .gal:hover span{color:var(--gold-soft)}
+  .gal.tall{grid-row:span 2}
+  .gal.wide{grid-column:span 2}
+  .gal-note{text-align:center;margin-top:28px;font-size:.8rem;letter-spacing:.1em;color:#8a8273}
+
+  /* TESTIMONIALS */
+  .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .tst{background:linear-gradient(160deg,#fff,var(--cream));border:1px solid var(--line);padding:38px 32px;position:relative}
+  .tst .stars{color:var(--gold);letter-spacing:4px;font-size:.9rem;margin-bottom:16px}
+  .tst p{font-family:var(--display);font-style:italic;font-size:1.18rem;color:var(--ink);line-height:1.5;margin-bottom:22px}
+  .tst .who{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+
+  /* BOOKING */
+  .booking{background:
+      radial-gradient(ellipse at 30% 20%, rgba(203,171,95,.12), transparent 55%),
+      linear-gradient(160deg,var(--cream),var(--paper));text-align:center}
+  .booking h2{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:10px}
+  .booking h2 em{font-style:italic;color:var(--gold);font-weight:400}
+  .booking .tag{font-family:var(--display);font-style:italic;font-size:1.4rem;color:#6b6354;margin-bottom:14px}
+  .booking p.sub{color:#857c6c;max-width:480px;margin:0 auto 40px}
+  .contact-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:42px}
+  .ccard{border:1px solid var(--line);background:var(--paper);padding:26px 40px;min-width:230px}
+  .ccard .ic{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.3;margin:0 auto 12px}
+  .ccard .lab{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:#857c6c;margin-bottom:6px}
+  .ccard .val{font-family:var(--display);font-size:1.4rem;color:var(--ink)}
+  .btn-wa{background:#1c1a17;color:#fff;font-size:.82rem;padding:18px 44px}
+  .btn-wa:hover{background:var(--gold)}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#b3ab9b;padding:70px 0 36px;text-align:center}
+  footer .fbrand{font-family:var(--display);font-size:1.9rem;letter-spacing:.18em;color:var(--cream)}
+  footer .fbrand small{display:block;font-family:var(--body);font-size:.55rem;letter-spacing:.42em;color:var(--gold);margin-top:6px}
+  footer .fsvc{margin:26px 0;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#857c6c;line-height:2.4}
+  footer .fline{height:1px;background:rgba(203,171,95,.25);max-width:200px;margin:24px auto}
+  footer .fsmall{font-size:.68rem;letter-spacing:.14em;color:#6b6356}
+  footer a{color:var(--gold-soft);text-decoration:none}
+
+  /* reveal anim */
+  .reveal{opacity:0;transform:translateY(28px);transition:.9s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    nav ul{display:none}
+    .burger{display:flex}
+    .hero-grid{grid-template-columns:1fr;gap:48px;padding-top:90px}
+    .crown-card{max-width:340px;margin:0 auto}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .tst-grid{grid-template-columns:1fr}
+    .gal.wide{grid-column:span 2}
+  }
+  @media(max-width:560px){
+    nav{padding:14px 22px}
+    .svc-grid{grid-template-columns:1fr}
+    .stats{gap:28px}
+  }
+</style>
+</head>
+<body>
+
+<!-- crown SVG reused -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="crown" viewBox="0 0 120 150">
+      <path d="M60 8c-5 0-9 4-9 9 0 3 1.5 5.6 3.8 7.2C46 30 38 40 33 52c-4-6-9-11-15-14 2 4 3 9 3 14-6-2-12-2-18 0 5 3 9 8 11 14-5 1-10 4-14 8 7-1 14 0 20 3-3 5-5 11-5 17 5-5 11-8 17-9 0 18 12 33 28 39v-2c-12-6-20-19-20-34 0-22 18-40 40-40s40 18 40 40c0 15-8 28-20 34v2c16-6 28-21 28-39 6 1 12 4 17 9 0-6-2-12-5-17 6-3 13-4 20-3-4-4-9-7-14-8 2-6 6-11 11-14-6-2-12-2-18 0 0-5 1-10 3-14-6 3-11 8-15 14-5-12-13-22-21.8-27.8 2.3-1.6 3.8-4.2 3.8-7.2 0-5-4-9-9-9z" fill="currentColor"/>
+      <circle cx="60" cy="15" r="3.4" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <div class="brand">TIARA SHADES<small>HAIR &amp; BEAUTY</small></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="burger" onclick="document.querySelector('nav ul').style.display='flex'"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="hero-eyebrow">New Islington · Manchester</div>
+      <h1>Where beauty<br>is <em>crowned.</em></h1>
+      <p class="tag">"Don't hesitate to call or text me — your beauty is worth my time."</p>
+      <p class="sub">A boutique hair &amp; beauty salon by Nesrin. Cutting, colour, brows, makeup &amp; more — refined craft in a calm, luxurious setting.</p>
+      <div class="btn-row">
+        <a href="#book" class="btn btn-gold">Book an appointment</a>
+        <a href="#services" class="btn btn-ghost">View services</a>
+      </div>
+    </div>
+    <div class="reveal in" style="transition-delay:.15s">
+      <div class="crown-card">
+        <svg><use href="#crown"/></svg>
+        <div class="cc-name">TIARA SHADES</div>
+        <div class="cc-sub">Hair &amp; Beauty Salon</div>
+        <div class="cc-by">by Nesrin</div>
+        <div class="float-badge">By appointment · <b>WhatsApp 07402 998946</b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ey">What we offer</div>
+      <h2>Our Services</h2>
+      <div class="rule" style="margin-top:18px"><span></span><svg><use href="#crown"/></svg><span></span></div>
+      <p>Every treatment, delivered with precision and care — so you leave feeling like royalty.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg>
+        <div class="num">01</div><h3>Cutting</h3>
+        <p>Precision cuts and restyles tailored to your face, hair type and lifestyle.</p>
+      </div>
+      <div class="svc reveal" style="transition-delay:.05s">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-2-3-2-3-4s3-2 1-5"/><circle cx="9" cy="9" r="1.2"/><circle cx="14" cy="8" r="1.2"/></svg>
+        <div class="num">02</div><h3>Colouring</h3>
+        <p>Full colour, balayage and bespoke tones that catch the light beautifully.</p>
+      </div>
+      <div class="svc reveal" style="transition-delay:.1s">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 18c4-8 12-8 16 0M4 6c4 8 12 8 16 0"/></svg>
+        <div class="num">03</div><h3>Threading</h3>
+        <p>Clean, defined shaping with the traditional threading technique.</p>
+      </div>
+      <div class="svc reveal">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 13c3-5 15-5 18 0"/><path d="M7 11c2-2 8-2 10 0"/></svg>
+        <div class="num">04</div><h3>Eyebrows &amp; Tint</h3>
+        <p>Sculpted, balanced brows with optional tint for lasting definition.</p>
+      </div>
+      <div class="svc reveal" style="transition-delay:.05s">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M5 8l14 8M19 8 5 16"/></svg>
+        <div class="num">05</div><h3>Waxing</h3>
+        <p>Smooth, gentle hair removal using premium products for sensitive skin.</p>
+      </div>
+      <div class="svc reveal" style="transition-delay:.1s">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M9 9h6"/></svg>
+        <div class="num">06</div><h3>Makeup</h3>
+        <p>Soft glam to full occasion looks for weddings, events and photoshoots.</p>
+      </div>
+      <div class="svc reveal">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10c1-1 2-1 3 0M13 10c1-1 2-1 3 0M9 15c2 1.5 4 1.5 6 0"/></svg>
+        <div class="num">07</div><h3>Facials</h3>
+        <p>Cleansing and rejuvenating facials to leave skin glowing and refreshed.</p>
+      </div>
+      <div class="svc reveal" style="transition-delay:.05s">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M7 20V8a5 5 0 0 1 10 0v12"/><path d="M9 8c0-3 6-3 6 0"/></svg>
+        <div class="num">08</div><h3>Nails</h3>
+        <p>Manicures and finishes that complete the look, top to fingertips.</p>
+      </div>
+      <div class="svc reveal" style="transition-delay:.1s;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(160deg,var(--gold-pale),var(--cream))">
+        <div class="num" style="color:var(--gold)">✦</div>
+        <h3 style="color:var(--ink)">Something special?</h3>
+        <p style="margin-bottom:18px">Message Nesrin directly to build your perfect appointment.</p>
+        <a href="#book" class="btn btn-gold" style="padding:12px 22px">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <svg><use href="#crown"/></svg>
+    </div>
+    <div class="about-text reveal" style="transition-delay:.1s">
+      <div class="ey">The salon</div>
+      <h2>A calm, luxurious space in New Islington</h2>
+      <p>Tiara Shades is a boutique hair and beauty salon led by Nesrin, tucked in the heart of New Islington, Manchester. It's a place built around one simple belief — that your time and your beauty are worth doing properly.</p>
+      <div class="quote">"Your beauty is worth my time."</div>
+      <p>From a fresh cut or colour to brows, facials and makeup, every appointment is unhurried, personal and finished with genuine care.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">9+</div><div class="l">Signature<br>services</div></div>
+        <div class="stat"><div class="n">1:1</div><div class="l">Personal<br>attention</div></div>
+        <div class="stat"><div class="n">★★★★★</div><div class="l">Client<br>rated</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ey" style="color:var(--gold-soft)">The work</div>
+      <h2>Transformations</h2>
+      <p>A glimpse of the looks created at Tiara Shades.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal tall"><span>Colour</span></div>
+      <div class="gal"><span>Cut &amp; style</span></div>
+      <div class="gal"><span>Brows</span></div>
+      <div class="gal wide"><span>Bridal makeup</span></div>
+      <div class="gal"><span>Balayage</span></div>
+      <div class="gal"><span>Blow dry</span></div>
+      <div class="gal wide"><span>Before &amp; after</span></div>
+    </div>
+    <p class="gal-note">— Replace with real photos from the @tiara_shades_hair_beauty_salon feed —</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ey">Kind words</div>
+      <h2>Loved by clients</h2>
+      <div class="rule" style="margin-top:18px"><span></span><svg><use href="#crown"/></svg><span></span></div>
+    </div>
+    <div class="tst-grid">
+      <div class="tst reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Great haircut and a fabulous blow dry. Lovely, relaxed atmosphere too."</p>
+        <div class="who">— Verified client</div>
+      </div>
+      <div class="tst reveal" style="transition-delay:.08s">
+        <div class="stars">★★★★★</div>
+        <p>"Nesrin takes her time and really listens. I left feeling completely pampered."</p>
+        <div class="who">— Salon guest</div>
+      </div>
+      <div class="tst reveal" style="transition-delay:.16s">
+        <div class="stars">★★★★★</div>
+        <p>"Beautiful little salon, luxurious and calm. My brows have never looked better."</p>
+        <div class="who">— Regular client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="wrap reveal">
+    <div class="ey" style="font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:18px">Appointments</div>
+    <h2>Ready to feel <em>crowned?</em></h2>
+    <p class="tag">Your beauty is worth my time.</p>
+    <p class="sub">By appointment only. Message Nesrin on WhatsApp to find a time that suits you.</p>
+    <div class="contact-row">
+      <div class="ccard">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 15.5a2 2 0 0 1-2 2 18 18 0 0 1-16-16 2 2 0 0 1 2-2h3l2 5-2.5 1.5a12 12 0 0 0 5 5L16 12l5 2z"/></svg>
+        <div class="lab">WhatsApp only</div>
+        <div class="val">07402 998946</div>
+      </div>
+      <div class="ccard">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        <div class="lab">Follow on Instagram</div>
+        <div class="val">@tiara_shades</div>
+      </div>
+      <div class="ccard">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div class="lab">Find us</div>
+        <div class="val">New Islington</div>
+      </div>
+    </div>
+    <a href="https://wa.me/447402998946" class="btn btn-wa">Message Nesrin on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">TIARA SHADES<small>HAIR &amp; BEAUTY SALON · BY NESRIN</small></div>
+    <div class="fsvc">Cutting · Colouring · Threading · Eyebrows · Eyebrow Tint · Waxing · Makeup · Facial · Nails</div>
+    <div class="fline"></div>
+    <div class="fsmall">New Islington, Manchester · WhatsApp 07402 998946 · @tiara_shades_hair_beauty_salon</div>
+    <div class="fsmall" style="margin-top:14px;opacity:.6">Demo concept site · <a href="#">designed by StudioMVP</a></div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
