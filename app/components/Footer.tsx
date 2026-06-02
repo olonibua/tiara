@@ -26,7 +26,10 @@ export default function Footer() {
           New Islington, Manchester · WhatsApp 07402 998946 · @tiara_shades_hair_beauty_salon
         </div>
         <div className="fsmall" style={{ marginTop: 14, opacity: 0.6 }}>
-           · <a href="#">Built by StudioMVP</a>
+           ·{" "}
+          <a href="https://www.studiomvp.co.uk/" target="_blank" rel="noopener noreferrer">
+            Built by StudioMVP
+          </a>
         </div>
       </div>
     </footer>

@@ -78,10 +78,10 @@ nav .brand small { display: block; font-family: var(--body); font-size: 0.52rem;
 }
 nav.scrolled .brand-logo { height: 42px; }
 nav.scrolled .brand-word { font-size: 1.1rem; }
-body[data-hero="dark"] nav:not(.scrolled) .brand-word { color: var(--cream); }
+body[data-hero="dark"] nav:not(.scrolled):not(.menu-open) .brand-word { color: var(--cream); }
 /* darken nav links on dark sub-page heroes so they stay legible */
-body[data-hero="dark"] nav:not(.scrolled) a:not(.nav-cta) { color: var(--cream); }
-body[data-hero="dark"] nav:not(.scrolled) .nav-cta { color: var(--gold-soft) !important; border-color: var(--gold-soft); }
+body[data-hero="dark"] nav:not(.scrolled):not(.menu-open) a:not(.nav-cta) { color: var(--cream); }
+body[data-hero="dark"] nav:not(.scrolled):not(.menu-open) .nav-cta { color: var(--gold-soft) !important; border-color: var(--gold-soft); }
 nav ul { display: flex; gap: 34px; list-style: none; }
 nav a { color: var(--ink); text-decoration: none; font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; transition: color 0.3s, opacity 0.3s; opacity: 0.8; position: relative; }
 nav ul li:not(:last-child) a::after {
@@ -103,7 +103,7 @@ nav a:hover { color: var(--gold); opacity: 1; }
   background: transparent; border: 0; padding: 6px; margin: 0;
 }
 .burger span { width: 26px; height: 1.5px; background: var(--ink); display: block; transition: transform 0.3s, opacity 0.2s; transform-origin: center; }
-body[data-hero="dark"] nav:not(.scrolled) .burger span { background: var(--cream); }
+body[data-hero="dark"] nav:not(.scrolled):not(.menu-open) .burger span { background: var(--cream); }
 nav.menu-open .burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 nav.menu-open .burger span:nth-child(2) { opacity: 0; }
 nav.menu-open .burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
